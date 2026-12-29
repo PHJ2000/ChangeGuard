@@ -12,6 +12,8 @@
 
 Review changes as a portfolio or one at a time. Compare initial and residual risk, identify missing controls and print an agenda for the change advisory board. ChangeGuard runs in your browser without an account or a build step. Use fictional data only.
 
+![Risk dashboard showing eight fictional changes and outstanding checks](assets/dashboard-en.jpg)
+
 ## What to try in v2.0
 
 | Task | Where to start |
@@ -55,6 +57,8 @@ Download the source and open `index.html`, or serve the folder with `python3 -m 
 See [the contributor guide](CONTRIBUTING.md) for the test setup and [the security policy](SECURITY.md) for private reports. Issues and pull requests are welcome. Include a fictional example, expected and observed results, browser and language. Test both directions, keyboard navigation, exports and the matrix before submitting. Never include real infrastructure details.
 
 ## العربية
+
+![لوحة المخاطر لثمانية تغييرات افتراضية وحالة الضوابط](assets/dashboard-ar.jpg)
 
 من **المؤشرات** اختر **استعراض مثال** لمراجعة ثمانية تغييرات افتراضية. صفِّ القائمة ثم اختر **تقرير CAB** لطباعة جدول أعمال اللجنة. من **السجل** يمكنك استيراد ملفات Excel بعد المعاينة. تدعم النسخة الجديدة ملفات الإصدار الأول ولا تحذف السجلات القديمة.
 
