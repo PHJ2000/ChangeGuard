@@ -23,3 +23,9 @@ Do not post sensitive details in public issues, commits or pull requests. There 
 استخدم نموذج الإبلاغ الخاص في تبويب الأمان إن كان متاحًا. إذا لم يظهر، افتح طلبًا عامًا بعنوان **Private reporting channel requested** فقط، وانتظر توفير وسيلة خاصة قبل مشاركة التفاصيل. لا ترفق بيانات حقيقية أو مستندات داخلية أو معلومات دخول.
 
 التخزين محلي وغير مشفّر. قد تشترك تطبيقات أخرى منشورة على النطاق نفسه في الوصول إليه. حذف السجل من التطبيق لا يحذف ملفات Excel أو PDF التي صدّرتها سابقًا.
+
+## Version 2 integrations
+
+Review only trusted, fictional XLSX exports. Files are read locally. Import does not run formulas, follow remote relationships or change existing rows. Preview is not a guarantee that an assessment is accurate. Check all entries before a meeting. CAB printouts may include full control notes and rollback plans.
+
+The optional development API is separate from the website. It listens on loopback, has no user authentication and accepts JSON from local tools. Do not proxy it to a public address. See [API.md](API.md).

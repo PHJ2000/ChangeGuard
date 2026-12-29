@@ -8,13 +8,25 @@
 
 [![ChangeGuard checks](https://github.com/ageeeely-moon/ChangeGuard/actions/workflows/checks.yml/badge.svg)](https://github.com/ageeeely-moon/ChangeGuard/actions/workflows/checks.yml)
 
-Before a change review, estimate the impact of a failure, see which checks remain open and prepare a report. ChangeGuard runs in your browser without an account or a build step. Use fictional data only.
+[User guide · دليل الاستخدام](GUIDE.md) · [Local API](API.md)
 
-![A database upgrade scores 12 out of 25 with one open rollback check](assets/assessment-en.jpg)
+Review changes as a portfolio or one at a time. Compare initial and residual risk, identify missing controls and print an agenda for the change advisory board. ChangeGuard runs in your browser without an account or a build step. Use fictional data only.
+
+## What to try in v2.0
+
+| Task | Where to start |
+| --- | --- |
+| Review a fictional portfolio | Dashboard → Explore demo. Filter the eight sample changes without modifying your register. |
+| Calculate initial risk | Assessment → Calculate from four questions → Apply rating. |
+| Record residual risk | Describe controls and rate both dimensions again. Unrated records remain visible. |
+| Bring in an existing workbook | Register → Import Excel → Download example template. Review counts and fix errors before saving. |
+| Prepare a meeting | Filter the dashboard or register and choose CAB report. Print or choose Save as PDF. |
+
+Saved v1 records work in the same browser. Version 1 exports in both languages are accepted. See the [import rules](GUIDE.md#import-excel) before editing a template.
 
 ## Try a review in one minute
 
-1. Choose **Load example**. The fictional reporting database upgrade has impact 4 and likelihood 3. Its score is 12 (high).
+1. Choose **Assessment → Load example**. The fictional reporting database upgrade has impact 4 and likelihood 3. Its score is 12 (high).
 2. Notice the open rollback test. Tick **Rollback tested** to close it, then edit the rollback text. The check resets because the revised steps need verification.
 3. Select impact 2 and likelihood 2 on the matrix. Select the pre-authorized procedure. The proposed type becomes Standard. Mark the change as an emergency to see the override.
 4. Save the assessment. Open **Register** to filter records and export the visible rows to Excel. **PDF** opens the browser print dialog for one assessment. Choose Save as PDF.
@@ -30,7 +42,7 @@ Score = impact × likelihood, using integer levels 1–5. The resulting bands ar
 | 10–16 | High |
 | 17–25 | Critical |
 
-The emergency flag takes precedence and suggests an emergency change advisory board (ECAB) review. A matching pre-authorized procedure and low risk suggest Standard. The remaining cases suggest Normal and a change advisory board (CAB) review. The four checks cover implementation testing, rollback instructions, rollback testing and stakeholder notification. They do not reduce the score. The app records self-reported checks and never grants approval.
+The emergency flag takes precedence and suggests an emergency change advisory board (ECAB) review. A matching pre-authorized procedure and low initial risk suggest Standard unless a recorded residual score exceeds low risk. The remaining cases suggest Normal and a change advisory board (CAB) review. The four checks cover implementation testing, rollback instructions, rollback testing and stakeholder notification. They do not reduce the score. The app records self-reported checks and never grants approval. The same bands apply to residual ratings. A missing residual score is not zero.
 
 ## Data and limits
 
@@ -38,17 +50,19 @@ Use fictional data. The app keeps saved records in browser local storage, withou
 
 ## Run and contribute
 
-Download the source and open `index.html`, or serve the folder with `python3 -m http.server 8000 --bind 127.0.0.1` and visit http://127.0.0.1:8000. Local file storage varies by browser. Run `node test.js` with Node.js 22+ to test the policy. Run `python3 tests/browser.py` with Chrome installed for the browser checks. Edit `risk.js` and the matching labels, legend and tests together when changing thresholds.
+Download the source and open `index.html`, or serve the folder with `python3 -m http.server 8000 --bind 127.0.0.1` and visit http://127.0.0.1:8000. Local file storage varies by browser. Run `node test.js` with Node.js 22+ to test the policy. Run `node --test tests/api.test.js` to check the optional local service. Run `python3 tests/browser.py` with Chrome installed for the browser checks. Edit `risk.js` and the matching labels, legend and tests together when changing thresholds.
 
 See [the contributor guide](CONTRIBUTING.md) for the test setup and [the security policy](SECURITY.md) for private reports. Issues and pull requests are welcome. Include a fictional example, expected and observed results, browser and language. Test both directions, keyboard navigation, exports and the matrix before submitting. Never include real infrastructure details.
 
 ## العربية
 
-![مثال لتقييم ترقية قاعدة بيانات بدرجة 12 من 25 مع بقاء اختبار التراجع](assets/assessment-ar.jpg)
+من **المؤشرات** اختر **استعراض مثال** لمراجعة ثمانية تغييرات افتراضية. صفِّ القائمة ثم اختر **تقرير CAB** لطباعة جدول أعمال اللجنة. من **السجل** يمكنك استيراد ملفات Excel بعد المعاينة. تدعم النسخة الجديدة ملفات الإصدار الأول ولا تحذف السجلات القديمة.
 
-[جرّب التطبيق](https://ageeeely-moon.github.io/ChangeGuard/) واختر **العربية**، ثم **تحميل مثال**. ستحصل على تقييم لترقية افتراضية بدرجة 12 من 25. راجع خطة التراجع وأكّد اختبارها، ثم عدّل الخطة لتلاحظ أن التحقق يحتاج إلى إعادة.
+يحتوي [دليل الاستخدام](GUIDE.md#العربية) على شرح التقييم بالاستبيان والمخاطر المتبقية والاستيراد. تتوفر [واجهة محلية اختيارية](API.md#العربية) للمطورين.
 
-التقييم حاصل ضرب الأثر في الاحتمالية. النتيجة من 1 إلى 4 منخفضة، ومن 5 إلى 9 متوسطة، ومن 10 إلى 16 مرتفعة، وما فوق ذلك حرجة. للتغيير الطارئ الأولوية. يتطلب التصنيف القياسي إجراءً معتمدًا مسبقًا ومخاطر منخفضة. بقية الحالات تُصنَّف كتغيير عادي. هذه سياسة تجريبية ولا يصدر التطبيق موافقات.
+[جرّب التطبيق](https://ageeeely-moon.github.io/ChangeGuard/) واختر **العربية**، ثم **التقييم** و**تحميل مثال**. ستحصل على تقييم لترقية افتراضية بدرجة 12 من 25. راجع خطة التراجع وأكّد اختبارها، ثم عدّل الخطة لتلاحظ أن التحقق يحتاج إلى إعادة.
+
+التقييم حاصل ضرب الأثر في الاحتمالية. النتيجة من 1 إلى 4 منخفضة، ومن 5 إلى 9 متوسطة، ومن 10 إلى 16 مرتفعة، وما فوق ذلك حرجة. للتغيير الطارئ الأولوية. يتطلب التصنيف القياسي إجراءً معتمدًا مسبقًا ومخاطر أولية منخفضة وألا تتجاوز المخاطر المتبقية المستوى المنخفض عند تقييمها. بقية الحالات تُصنَّف كتغيير عادي. هذه سياسة تجريبية ولا يصدر التطبيق موافقات.
 
 تُحفظ التقييمات في المتصفح محليًا دون تشفير أو مزامنة. استخدم بيانات افتراضية فقط. من السجل يمكنك تصفية النتائج وتصديرها إلى Excel. لطباعة تقييم واحد اختر PDF ثم الحفظ بصيغة PDF من نافذة الطباعة.
 

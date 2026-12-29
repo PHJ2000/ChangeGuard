@@ -34,17 +34,18 @@ with tempfile.TemporaryDirectory() as temp:
     with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
         threading.Thread(target=server.serve_forever, daemon=True).start()
         try:
-            result = subprocess.run([
-                chrome, "--headless", "--disable-gpu", "--no-first-run",
+            results = [subprocess.run([
+                chrome, "--headless", "--window-size="+size, "--disable-gpu", "--no-first-run",
                 "--disable-background-networking", "--disable-extensions",
                 "--user-data-dir=" + str(Path(temp) / "profile"), "--dump-dom",
                 "--virtual-time-budget=4000", f"http://127.0.0.1:{server.server_port}/"
-            ], capture_output=True, text=True, timeout=45)
+            ], capture_output=True, text=True, timeout=45) for size in ("1360,960","390,860")]
         finally:
             server.shutdown()
-    if result.returncode or 'data-checks="passed"' not in result.stdout:
-        print(result.stderr[-2000:])
-        print(result.stdout[:700])
-        print(result.stdout[-700:])
-        raise SystemExit("ChangeGuard browser checks failed.")
-    print("English, Arabic, rating, controls, local register, print layout and spreadsheet checks passed.")
+    for result in results:
+        if result.returncode or 'data-checks="passed"' not in result.stdout:
+            print(result.stderr[-2000:])
+            print(result.stdout[:700])
+            print(result.stdout[-700:])
+            raise SystemExit("ChangeGuard browser checks failed.")
+    print("Dashboard, guided scoring, residual risk, CAB scope, Arabic and English, legacy and compressed XLSX checks passed.")

@@ -28,14 +28,15 @@ function bindScores(){
   const answers=()=>[0,1,2,3].map(i=>Number($('q'+i).value));
   function suggest(){
     const list=answers();
+    $('apply').textContent=t('Apply rating','اعتماد الدرجات');
     $('apply').disabled=list.includes(0);
     if(list.includes(0)){
-      $('suggestion').textContent=t('Answer all four to preview.','أجب عن الأسئلة الأربعة لمعاينة الدرجة.');return;
+      $('suggestion').textContent=t('Answer all four, then apply to save the suggestion.','أجب عن الأسئلة الأربعة ثم طبّق الاقتراح لحفظه.');return;
     }
     const {impact,likelihood}=recommend(list);
     $('suggestion').textContent=t('Suggested','المقترح')+' · '+impact+' × '+likelihood+' = '+impact*likelihood;
   }
-  for(let i=0;i<4;i++) $('q'+i).onchange=()=>{change.answers=null;suggest()};
+  for(let i=0;i<4;i++) $('q'+i).onchange=suggest;
   suggest();
   $('apply').onclick=()=>{
     Object.assign(change,recommend(answers()),{answers:answers()});
@@ -116,7 +117,7 @@ function dashboard(){
   const stats=[
     [t('Changes','التغييرات'),n,t('In current view','حسب التصفية')],
     [t('High or critical','مرتفعة أو حرجة'),totalHigh,t('Before controls','قبل الضوابط')],
-    [t('High residual risk','مخاطر متبقية مرتفعة'),count(a=>a.residual?.band>=2),t('Rated','تم التقييم')+' · '+rated+' / '+n],
+    [t('High or critical residual','متبقية مرتفعة أو حرجة'),count(a=>a.residual?.band>=2),t('Rated','تم التقييم')+' · '+rated+' / '+n],
     [t('Open checks','نقاط معلّقة'),open,t('Changes to follow up','تغييرات تحتاج متابعة')]
   ];
   const colors=['#25a686','#e4b23c','#ef8647','#c84458'];

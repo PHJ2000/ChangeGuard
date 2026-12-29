@@ -2,7 +2,10 @@
 window.addEventListener('load', async () => {
   const check = (value, message) => { if (!value) throw Error(message); };
   try {
+    const fits=()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1;
+    check(fits(),'Dashboard overflow');
     $('edit').click();
+    check(fits(),'Editor overflow');
     if (document.documentElement.lang !== 'en') $('lang').click();
     check(document.querySelector('.brand img').naturalWidth > 0, 'Logo failed to load');
     check(document.querySelectorAll('.cell').length === 25, 'Incomplete matrix');
@@ -67,6 +70,7 @@ window.addEventListener('load', async () => {
     $('agenda').click();
     check($('paper').textContent.includes('ECAB')&&!$('paper').textContent.includes('Second review'),'CAB scope');
     $('demo').click();
+    check(fits(),'Demo dashboard overflow');
     check(document.querySelectorAll('[data-review]').length===8 && records.length===2,'Isolated demo');
     $('demo').click();$('list').click();$('importBtn').click();
     const files=new DataTransfer();files.items.add(new File([zipped],'input.xlsx'));
@@ -74,6 +78,12 @@ window.addEventListener('load', async () => {
     check(records.length===2 && !$('confirmImport').disabled,'Preview is read-only');
     $('confirmImport').click();
     check(records.length===3 && $('rows').textContent.includes('Example B'),'Import saved');
+    check(fits(),'Register overflow');
+    const legacyItem={...change,id:'legacy-example',impact:2,likelihood:4};
+    for (const name of ['controls','afterImpact','afterLikelihood','answers']) delete legacyItem[name];
+    check(assess(legacyItem).score===8 && assess(legacyItem).residual===null, 'Stored v1 rating');
+    const partial=prepareImport([{values:['Title','Impact','Likelihood']},{line:2,values:['OK','3','2']},{line:3,values:['Bad','0','1']}],[]);
+    check(partial.items.length===1 && partial.errors.length===1,'Mixed file');
     document.documentElement.dataset.checks = 'passed';
   } catch (error) {
     document.documentElement.dataset.checks = 'failed';

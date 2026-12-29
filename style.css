@@ -131,3 +131,12 @@ th{color:var(--muted)}
   #paper .badge{padding:1px 5px;border:1px solid #c9d6d1;color:black}
 }
 
+@media(max-width:630px){
+  .charts,.welcome{grid-template-columns:minmax(0,1fr)}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dashFilters{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .welcome .actions{gap:10px}
+  .matrixBox .row{align-items:start}
+  .guided .row{gap:8px}
+  .stats .card{min-width:0;overflow-wrap:anywhere}
+}

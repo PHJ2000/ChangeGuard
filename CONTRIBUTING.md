@@ -16,13 +16,15 @@ python3 -m http.server 8000 --bind 127.0.0.1
 | --- | --- |
 | `risk.js` | Scoring, classification and readiness rules |
 | `app.js` | Arabic and English copy, rendering, register and print report |
-| `excel.js` | Spreadsheet serialization |
+| `excel.js` and `import.js` | Local XLSX export, validation and preview |
+| `portfolio.js` | Guided inputs, residual risk, dashboard and CAB agenda |
+| `api.js` | Optional local Node.js integration |
 | `index.html` and `style.css` | Page structure and layout |
 | `test.js` and `tests/` | Policy tests and browser scenarios |
 
 ## Verify the result
 
-Run `node test.js` with Node.js 22+ and `python3 tests/browser.py` with Python 3.10+ and Chrome or Chromium on PATH. The browser test creates a temporary site and a fresh profile, and checks the print markup without sending a print job. GitHub Actions runs these checks on pull requests and pushes to main.
+Run `node test.js` with Node.js 22+ and run `node --test tests/api.test.js`. Use `python3 tests/browser.py` with Python 3.10+ and Chrome or Chromium on PATH. The browser test creates a temporary site and a fresh profile, and checks the print markup without sending a print job. GitHub Actions runs these checks on pull requests and pushes to main.
 
 - For a rule change, include an example with the old and new result. Keep the matrix legend, tests and both languages consistent.
 - For interface changes, check right-to-left layout, narrow screens, visible keyboard focus and a full assessment using only the keyboard.

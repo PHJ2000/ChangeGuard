@@ -122,12 +122,13 @@ function update(){
   $('likelihood').value=change.likelihood;
   $('verified').disabled=!change.rollback.trim();
   $('verified').checked=change.verified;
+  $('apply').textContent=change.answers && change.answers.every((v,i)=>v===Number($('q'+i).value))?t('Applied','تم التطبيق'):t('Apply rating','اعتماد الدرجات');
   document.querySelectorAll('.cell').forEach(cell=>cell.setAttribute('aria-pressed',
     +cell.dataset.i===change.impact && +cell.dataset.j===change.likelihood));
-  $('summary').innerHTML=`<div><small>${t('Risk score','درجة المخاطر')} · <bdi>${change.impact} × ${change.likelihood}</bdi></small><div class="score" dir="ltr"><strong>${score}</strong><small>/ 25</small></div></div><span class="badge b${band}">${bands()[band]}</span>`;
+  $('summary').innerHTML=`<div><small>${t('Initial risk score','درجة المخاطر الأولية')} · <bdi>${change.impact} × ${change.likelihood}</bdi></small><div class="score" dir="ltr"><strong>${score}</strong><small>/ 25</small></div></div><span class="badge b${band}">${bands()[band]}</span>`;
   const rationale=type===2?t('Urgency takes priority. Document any control exceptions.','الطوارئ لها الأولوية. وثّق أي استثناء من الضوابط.'):
     type===0?t('Low risk with a matching pre-authorized procedure.','مخاطر منخفضة وإجراء معتمد مسبقًا.'):
-    change.standard?t('Risk exceeds the standard change threshold.','تتجاوز المخاطر الحد المسموح للتغيير القياسي.'):t('No pre-authorized procedure selected.','لم يُحدّد إجراء معتمد مسبقًا.');
+    change.standard?t('Initial or residual risk exceeds the low band.','تتجاوز المخاطر الأولية أو المتبقية المستوى المنخفض.'):t('No pre-authorized procedure selected.','لم يُحدّد إجراء معتمد مسبقًا.');
   $('result').innerHTML=`<div class="row"><h2>${t('Review path','مسار المراجعة')}</h2><b>${types()[type]}</b></div>
     <div class="route"><strong>${routes()[type]}</strong><p>${rationale}</p></div>
     ${missing.length?`<span id="ready">${t('Open checks','نقاط معلّقة')} (${missing.length})</span><ul>${missing.map(g=>'<li>'+gaps()[g]+'</li>').join('')}</ul>`:`<strong>${t('Checks complete','اكتملت نقاط التحقق')}</strong>`}
