@@ -1,0 +1,24 @@
+name: ChangeGuard checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check JavaScript and policy rules
+        run: |
+          for file in *.js; do node --check "$file"; done
+          node test.js
+      - name: Test the two languages, register and exports in Chrome
+        run: python3 tests/browser.py

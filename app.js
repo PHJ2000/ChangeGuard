@@ -52,7 +52,7 @@ function render(){
   $('list').innerHTML=t('Register','السجل')+' <span>'+records.length+'</span>';
   for(const id of ['edit','list']) $(id).className=page===id?'active':'';
   $('lang').innerHTML=icon('globe')+t('العربية','English');
-  $('note').textContent=t('ChangeGuard v0.1 · Sample policy only. Records stay in this browser until cleared. Use fictional data.','ChangeGuard v0.1 · سياسة تجريبية. تبقى السجلات في هذا المتصفح حتى مسحها. استخدم بيانات افتراضية.');
+  $('note').textContent=t('ChangeGuard v1.0.0 · Sample policy only. Records stay in this browser until cleared. Use fictional data.','ChangeGuard v1.0.0 · سياسة تجريبية. تبقى السجلات في هذا المتصفح حتى مسحها. استخدم بيانات افتراضية.');
   if(!storageOK) $('note').textContent=t('Storage unavailable. Saving disabled.','التخزين غير متاح. يتعذر الحفظ.');
   if(page==='edit') editor(); else register();
 }
@@ -199,7 +199,7 @@ function report(c){
   ];
 }
 function printReport(){
-  $('paper').innerHTML='<h2>ChangeGuard · v0.1</h2><h1>'+t('Change assessment','تقييم التغيير')+'</h1>'+
+  $('paper').innerHTML='<h2>ChangeGuard · v1.0.0</h2><h1>'+t('Change assessment','تقييم التغيير')+'</h1>'+
     report(change).map(([k,v])=>'<div><b>'+k+'</b><bdi>'+safe(v||'—')+'</bdi></div>').join('')+
     '<small>'+new Date().toISOString()+'</small>';
   window.print();
