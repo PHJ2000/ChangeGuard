@@ -71,6 +71,7 @@ window.addEventListener('load', async () => {
     check($('paper').textContent.includes('ECAB')&&!$('paper').textContent.includes('Second review'),'CAB scope');
     $('demo').click();
     check(fits(),'Demo dashboard overflow');
+    check(document.querySelector(".kpis").textContent.includes("6 من أصل 8"),"Arabic coverage label");
     check(document.querySelectorAll('[data-review]').length===8 && records.length===2,'Isolated demo');
     $('demo').click();$('list').click();$('importBtn').click();
     const files=new DataTransfer();files.items.add(new File([zipped],'input.xlsx'));

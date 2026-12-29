@@ -4,7 +4,7 @@
 
 <p align="center">IT change risk assessment in English and Arabic<br>تقييم مخاطر التغييرات التقنية بالعربية والإنجليزية</p>
 
-<p align="center"><a href="https://ageeeely-moon.github.io/ChangeGuard/"><strong>Open the demo</strong></a> · <a href="#العربية">العربية</a> · <a href="CONTRIBUTING.md">Contribute</a> · <a href="SECURITY.md">Security</a> · <a href="LICENSE">MIT license</a></p>
+<p align="center"><a href="https://ageeeely-moon.github.io/ChangeGuard/#demo"><strong>Open the demo</strong></a> · <a href="#العربية">العربية</a> · <a href="CONTRIBUTING.md">Contribute</a> · <a href="SECURITY.md">Security</a> · <a href="LICENSE">MIT license</a></p>
 
 [![ChangeGuard checks](https://github.com/ageeeely-moon/ChangeGuard/actions/workflows/checks.yml/badge.svg)](https://github.com/ageeeely-moon/ChangeGuard/actions/workflows/checks.yml)
 

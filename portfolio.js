@@ -102,7 +102,7 @@ function cab(items,simulation=false){
     }).join('')}`;
   window.print();
 }
-let simulation=false, dashBand='', dashType='', dashScope='all';
+let simulation=location.hash==='#demo', dashBand='', dashType='', dashScope='all';
 function dashboard(){
   const source=simulation?examples():records;
   const data=priority(source.filter(c=>{
@@ -117,8 +117,8 @@ function dashboard(){
   const stats=[
     [t('Changes','التغييرات'),n,t('In current view','حسب التصفية')],
     [t('High or critical','مرتفعة أو حرجة'),totalHigh,t('Before controls','قبل الضوابط')],
-    [t('High or critical residual','متبقية مرتفعة أو حرجة'),count(a=>a.residual?.band>=2),t('Rated','تم التقييم')+' · '+rated+' / '+n],
-    [t('Open checks','نقاط معلّقة'),open,t('Changes to follow up','تغييرات تحتاج متابعة')]
+    [t('High or critical residual','متبقية مرتفعة أو حرجة'),count(a=>a.residual?.band>=2),t('Rated '+rated+' of '+n,'شمل التقييم '+rated+' من أصل '+n)],
+    [t('Needs follow-up','تحتاج متابعة'),open,t('Changes with open checks','تغييرات بها نقاط معلّقة')]
   ];
   const colors=['#25a686','#e4b23c','#ef8647','#c84458'];
   let angle=0;
