@@ -1,8 +1,16 @@
-# ChangeGuard
+<p align="center"><img src="assets/changeguard.png" width="104" alt="ChangeGuard shield"></p>
 
-[Try the demo](https://ageeeely-moon.github.io/ChangeGuard/) · [العربية](#العربية) · [MIT license](LICENSE)
+<h1 align="center">ChangeGuard</h1>
 
-A small, bilingual workbench for reviewing IT changes. Choose impact and likelihood, check whether the rollback procedure was tested, and see which questions remain before a change review. No build step, external libraries or account required.
+<p align="center">IT change risk assessment in English and Arabic<br>تقييم مخاطر التغييرات التقنية بالعربية والإنجليزية</p>
+
+<p align="center"><a href="https://ageeeely-moon.github.io/ChangeGuard/"><strong>Open the demo</strong></a> · <a href="#العربية">العربية</a> · <a href="CONTRIBUTING.md">Contribute</a> · <a href="SECURITY.md">Security</a> · <a href="LICENSE">MIT license</a></p>
+
+[![ChangeGuard checks](https://github.com/ageeeely-moon/ChangeGuard/actions/workflows/checks.yml/badge.svg)](https://github.com/ageeeely-moon/ChangeGuard/actions/workflows/checks.yml)
+
+Before a change review, estimate the impact of a failure, see which checks remain open and prepare a report. ChangeGuard runs in your browser without an account or a build step. Use fictional data only.
+
+![A database upgrade scores 12 out of 25 with one open rollback check](assets/assessment-en.jpg)
 
 ## Try a review in one minute
 
@@ -26,18 +34,22 @@ The emergency flag takes precedence and suggests an emergency change advisory bo
 
 ## Data and limits
 
-Use fictional data. The app keeps saved records in browser local storage, without encryption, authentication or synchronization. Clearing site data can remove them. Other scripts on the same origin may have access, including other projects on the same GitHub Pages host. The hosting service receives ordinary page requests. No assessment upload, analytics or external script is built in. Excel files and printed reports may contain all entered fields. This prototype is unsuitable for sensitive operational records or audit evidence.
+Use fictional data. The app keeps saved records in browser local storage, without encryption, authentication or synchronization. Clearing site data can remove them. Other scripts on the same origin may have access, including other projects on the same GitHub Pages host. The hosting service receives ordinary page requests. No assessment upload, analytics or external script is built in. Excel files and printed reports may contain all entered fields. This tool is unsuitable for sensitive operational records or audit evidence.
 
 ## Run and contribute
 
-Download the source and open `index.html`, or serve the folder with `python3 -m http.server 8000 --bind 127.0.0.1` and visit http://127.0.0.1:8000. Local file storage varies by browser. Run `node test.js` with Node.js 18+ to test the policy. Edit `risk.js` and the matching labels, legend and tests together when changing thresholds.
+Download the source and open `index.html`, or serve the folder with `python3 -m http.server 8000 --bind 127.0.0.1` and visit http://127.0.0.1:8000. Local file storage varies by browser. Run `node test.js` with Node.js 22+ to test the policy. Run `python3 tests/browser.py` with Chrome installed for the browser checks. Edit `risk.js` and the matching labels, legend and tests together when changing thresholds.
 
-Issues and pull requests are welcome. Include a fictional example, expected and observed results, browser and language. Test both directions, keyboard navigation, exports and the matrix before submitting. Never include real infrastructure details.
+See [the contributor guide](CONTRIBUTING.md) for the test setup and [the security policy](SECURITY.md) for private reports. Issues and pull requests are welcome. Include a fictional example, expected and observed results, browser and language. Test both directions, keyboard navigation, exports and the matrix before submitting. Never include real infrastructure details.
 
 ## العربية
+
+![مثال لتقييم ترقية قاعدة بيانات بدرجة 12 من 25 مع بقاء اختبار التراجع](assets/assessment-ar.jpg)
 
 [جرّب التطبيق](https://ageeeely-moon.github.io/ChangeGuard/) واختر **العربية**، ثم **تحميل مثال**. ستحصل على تقييم لترقية افتراضية بدرجة 12 من 25. راجع خطة التراجع وأكّد اختبارها، ثم عدّل الخطة لتلاحظ أن التحقق يحتاج إلى إعادة.
 
 التقييم حاصل ضرب الأثر في الاحتمالية. النتيجة من 1 إلى 4 منخفضة، ومن 5 إلى 9 متوسطة، ومن 10 إلى 16 مرتفعة، وما فوق ذلك حرجة. للتغيير الطارئ الأولوية. يتطلب التصنيف القياسي إجراءً معتمدًا مسبقًا ومخاطر منخفضة. بقية الحالات تُصنَّف كتغيير عادي. هذه سياسة تجريبية ولا يصدر التطبيق موافقات.
 
 تُحفظ التقييمات في المتصفح محليًا دون تشفير أو مزامنة. استخدم بيانات افتراضية فقط. من السجل يمكنك تصفية النتائج وتصديرها إلى Excel. لطباعة تقييم واحد اختر PDF ثم الحفظ بصيغة PDF من نافذة الطباعة.
+
+للمشاركة راجع [دليل المساهمة](CONTRIBUTING.md) و[سياسة الإبلاغ الأمني](SECURITY.md).
