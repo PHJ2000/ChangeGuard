@@ -90,7 +90,7 @@ function prepareImport(rows,current){
   }
   if(['title','impact','likelihood'].some(k=>mapping[k]===undefined))
     throw Error(t('Required columns: Change title, Impact, Likelihood.','الأعمدة المطلوبة هي عنوان التغيير والأثر والاحتمالية.'));
-  const signature=c=>JSON.stringify(Object.keys(aliases).map(k=>typeof c[k]==='string'?c[k].trim():c[k]||null));
+  const signature=c=>JSON.stringify(Object.keys(aliases).map(k=>typeof c[k]==='string'?(c[k].trim()||null):c[k]||null));
   const seen=new Set(current.map(signature)),items=[],errors=[];
   let duplicates=0;
   for(const {line,values} of rows.slice(1)){

@@ -20,5 +20,6 @@ jobs:
         run: |
           for file in *.js; do node --check "$file"; done
           node test.js
+          node --test tests/api.test.js
       - name: Test the two languages, register and exports in Chrome
         run: python3 tests/browser.py
