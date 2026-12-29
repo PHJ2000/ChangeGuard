@@ -17,3 +17,16 @@ assert.deepEqual(check({rollback:'  '}).gaps,['plan','verify']);
 assert.deepEqual(check({verified:false,tested:false,notified:false}).gaps,['test','verify','notify']);
 for(const impact of [0,6,1.5,NaN,'2']) assert.throws(()=>check({impact}),RangeError);
 console.log('All 25 matrix cells, emergency overrides, controls and rating validation passed.');
+for (let n=1;n<=5;n++) {
+  assert.deepEqual(assess.recommend([1,n,n,1]),{impact:n,likelihood:n});
+  assert.deepEqual(assess.recommend([n,1,1,n]),{impact:n,likelihood:n});
+}
+assert.throws(()=>assess.recommend([1,1,1]));
+assert.throws(()=>assess.recommend([1,6,1,1]));
+assert.equal(check({}).residual,null);
+assert.equal(check({afterImpact:1,afterLikelihood:1,controls:' '}).residual,null);
+const treatment = {afterImpact:2,afterLikelihood:1,controls:'Canary rollout'};
+assert.deepEqual(check(treatment).residual,{score:2,band:0});
+assert.equal(check({...treatment,impact:5,likelihood:4}).type,1);
+assert.equal(check({...treatment,afterImpact:5,afterLikelihood:5}).type,1);
+console.log('Guided assessment, residual scoring and routing passed.');

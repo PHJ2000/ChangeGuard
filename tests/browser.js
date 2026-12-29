@@ -2,6 +2,7 @@
 window.addEventListener('load', async () => {
   const check = (value, message) => { if (!value) throw Error(message); };
   try {
+    $('edit').click();
     if (document.documentElement.lang !== 'en') $('lang').click();
     check(document.querySelector('.brand img').naturalWidth > 0, 'Logo failed to load');
     check(document.querySelectorAll('.cell').length === 25, 'Incomplete matrix');
@@ -35,6 +36,44 @@ window.addEventListener('load', async () => {
     const bytes = await workbook([report(change).map(pair => pair[1])]).arrayBuffer();
     const xml = new TextDecoder().decode(bytes);
     check(xml.startsWith('PK') && xml.includes('=2+2 &lt;example&gt; &amp; اختبار') && !xml.includes('<f>'), 'Excel literals');
+    // Read an export produced by the original 19-column report.
+    const sheetRows = async c => spreadsheet(workbook([report(c).map(x=>x[0]), report(c).map(x=>x[1])]));
+    const old = report(change).slice(0,19);
+    const legacy = await spreadsheet(workbook([old.map(x=>x[0]),old.map(x=>x[1])]));
+    check(prepareImport(legacy,[]).items[0].title===change.title, 'Legacy Arabic file');
+    check(prepareImport(legacy,records).duplicates===1, 'Duplicate protection');
+    const zipped = new Blob([Uint8Array.from(atob('COMPRESSED_FIXTURE'),c=>c.charCodeAt(0))]);
+    const external = prepareImport(await spreadsheet(zipped),[]);
+    check(external.items[0].title==='Example B' && assess(external.items[0]).score===6,'Compressed Excel import');
+    const bad = prepareImport([{values:['Title','Impact','Likelihood']},{line:2,values:['x','9','1']}],[]);
+    check(bad.items.length===0 && bad.errors.length===1,'Invalid rating');
+    $('new').click();
+    $('title').value='Second review';
+    $('title').dispatchEvent(new Event('input'));
+    [2,5,3,1].forEach((v,i)=>{ $('q'+i).value=v; $('q'+i).dispatchEvent(new Event('change')); });
+    $('apply').click();
+    check(change.impact===5 && change.likelihood===3,'Guided scoring');
+    function typeValue(id,value){$(id).value=value;$(id).dispatchEvent(new Event('input'))}
+    typeValue('afterImpact','3');
+    check(!$('controls').checkValidity(),'Incomplete treatment blocked');
+    typeValue('afterLikelihood','2');typeValue('controls','Pilot');
+    check(assess(change).residual.score===6 && $('controls').checkValidity(),'Residual calculation');
+    const fresh=await sheetRows(change);
+    check(assess(prepareImport(fresh,[]).items[0]).residual.score===6,'Round trip residual');
+    $('save').click();$('dash').click();
+    check(document.querySelectorAll('[data-review]').length===2,'Dashboard rows');
+    $('scope').value='unknown';$('scope').dispatchEvent(new Event('change'));
+    check(document.querySelectorAll('[data-review]').length===1,'Missing assessment filter');
+    $('agenda').click();
+    check($('paper').textContent.includes('ECAB')&&!$('paper').textContent.includes('Second review'),'CAB scope');
+    $('demo').click();
+    check(document.querySelectorAll('[data-review]').length===8 && records.length===2,'Isolated demo');
+    $('demo').click();$('list').click();$('importBtn').click();
+    const files=new DataTransfer();files.items.add(new File([zipped],'input.xlsx'));
+    $('workbook').files=files.files;await $('workbook').onchange();
+    check(records.length===2 && !$('confirmImport').disabled,'Preview is read-only');
+    $('confirmImport').click();
+    check(records.length===3 && $('rows').textContent.includes('Example B'),'Import saved');
     document.documentElement.dataset.checks = 'passed';
   } catch (error) {
     document.documentElement.dataset.checks = 'failed';

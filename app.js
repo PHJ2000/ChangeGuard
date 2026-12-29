@@ -1,7 +1,7 @@
 'use strict';
 const $ = id => document.getElementById(id);
 const key = 'changeguard.records.v1';
-let ar = navigator.language.startsWith('ar'), page='edit', records=[], storageOK=true;
+let ar = navigator.language.startsWith('ar'), page='dash', records=[], storageOK=true;
 try {
   ar = (localStorage.getItem('cg.lang') || (ar?'ar':'en'))==='ar';
   records = JSON.parse(localStorage.getItem(key)||'[]');
@@ -48,13 +48,14 @@ function labels(){
 function render(){
   document.documentElement.lang=ar?'ar':'en';
   document.documentElement.dir=ar?'rtl':'ltr';
+  $('dash').textContent=t('Dashboard','المؤشرات');
   $('edit').textContent=t('Assessment','التقييم');
   $('list').innerHTML=t('Register','السجل')+' <span>'+records.length+'</span>';
-  for(const id of ['edit','list']) $(id).className=page===id?'active':'';
+  for(const id of ['dash','edit','list']) $(id).className=page===id?'active':'';
   $('lang').innerHTML=icon('globe')+t('العربية','English');
-  $('note').textContent=t('ChangeGuard v1.0.0 · Sample policy only. Records stay in this browser until cleared. Use fictional data.','ChangeGuard v1.0.0 · سياسة تجريبية. تبقى السجلات في هذا المتصفح حتى مسحها. استخدم بيانات افتراضية.');
+  $('note').textContent=t('ChangeGuard v2.0.0 · Sample policy only. Records stay in this browser until cleared. Use fictional data.','ChangeGuard v2.0.0 · سياسة تجريبية. تبقى السجلات في هذا المتصفح حتى مسحها. استخدم بيانات افتراضية.');
   if(!storageOK) $('note').textContent=t('Storage unavailable. Saving disabled.','التخزين غير متاح. يتعذر الحفظ.');
-  if(page==='edit') editor(); else register();
+  if(page==='edit') editor(); else if(page==='dash') dashboard(); else register();
 }
 function editor(){
   const l=labels();
@@ -77,11 +78,11 @@ function editor(){
     <div class="fields">${field('title',t('e.g. Upgrade the reporting database','مثال، ترقية قاعدة بيانات التقارير'))}
     ${field('service',t('Service or system','الخدمة أو النظام'))}${field('owner',t('Name or team','الاسم أو الفريق'))}
     ${scale('impact',impactScale())}${scale('likelihood',likelihoodScale())}</div>
-    <hr>${choice('standard',t('Eligible for standard handling only at low risk.','يُصنّف كقياسي فقط عند انخفاض المخاطر.'))}
+    ${assistantForm()}<hr>${choice('standard',t('Eligible for standard handling only at low risk.','يُصنّف كقياسي فقط عند انخفاض المخاطر.'))}
     ${choice('emergency',t('Immediate action is needed to restore service or prevent harm.','يلزم تدخل فوري لاستعادة الخدمة أو منع الضرر.'))}</section>
     <section class="card"><h2 class="heading">${icon('check')}${t('Readiness checks','التحقق من الجاهزية')}</h2>
     <label>${l.rollback}<textarea dir="auto" id="rollback" maxlength="3000" placeholder="${t('When should the team revert? How will service be restored and verified?','متى يبدأ التراجع؟ كيف ستستعيد الخدمة وتتحقق منها؟')}">${safe(change.rollback)}</textarea></label>
-    ${choice('tested')}${choice('verified')}${choice('notified')}</section>
+    ${choice('tested')}${choice('verified')}${choice('notified')}</section>${residualForm()}
     </div><div class="stack">
     <section class="card risk"><div class="summary row" id="summary" aria-live="polite"></div>
     <div class="matrixBox"><div class="row"><h2>${t('Risk matrix','مصفوفة المخاطر')}</h2><small>${t('Select a cell to adjust','اختر خانة لتعديل التقييم')}</small></div>
@@ -90,15 +91,18 @@ function editor(){
     <section class="card" id="result" aria-live="polite"></section>
     <div class="row"><button class="minor" id="new">${icon('plus')}${t('New assessment','تقييم جديد')}</button><button id="xlsx">${icon('download')}Excel</button></div>
     </div></div>`;
+  bindScores();
   for(const id in l) $(id).oninput=()=>{
     const el=$(id);
     dirty=true;
     change[id]=el.type==='checkbox'?el.checked:el.tagName==='SELECT'?Number(el.value):el.value;
+    if(id==='impact'||id==='likelihood') change.answers=null;
     if(id==='rollback') change.verified=false;
     if(id==='title') el.setCustomValidity('');
     update();
   };
   document.querySelectorAll('.cell').forEach(el=>el.onclick=()=>{
+    change.answers=null;
     change.impact=+el.dataset.i;change.likelihood=+el.dataset.j;
     dirty=true;update();
   });
@@ -112,6 +116,7 @@ function editor(){
   update();
 }
 function update(){
+  showComparison();
   const {score,band,type,gaps:missing}=assess(change);
   $('impact').value=change.impact;
   $('likelihood').value=change.likelihood;
@@ -130,7 +135,7 @@ function update(){
 }
 function valid(){
   $('title').setCustomValidity(change.title.trim()?'':t('Enter a title.','أدخل عنوانًا للتغيير.'));
-  return $('title').reportValidity();
+  return $('title').reportValidity() && $('controls').reportValidity();
 }
 function replace(next){
   if(dirty&&!confirm(t('Discard unsaved edits?','تجاهل التعديلات غير المحفوظة؟')))return;
@@ -150,7 +155,7 @@ function save(){
   if(!valid())return;
   const item={...change,id:change.id||crypto.randomUUID(),updated:new Date().toISOString()};
   if(persist([item,...records.filter(r=>r.id!==item.id)])){
-    change={...item};dirty=false;render();
+    simulation=false;dashBand=dashType='';dashScope='all';change={...item};dirty=false;render();
     toast(t('Saved in this browser.','تم الحفظ في هذا المتصفح.'));
   }
 }
@@ -158,18 +163,20 @@ function register(){
   const l=labels();
   const stats=[records.length,...[r=>assess(r).band>=2,r=>assess(r).type===2,r=>assess(r).gaps.length>0].map(fn=>records.filter(fn).length)];
   const names=t(['Total changes','High or critical','Emergency','With open checks'],['إجمالي التغييرات','مرتفعة أو حرجة','طارئة','بها نقاط معلّقة']);
-  $('main').innerHTML=`<div class="row top"><div><h1>${t('Change register','سجل التغييرات')}</h1><p>${t('Saved assessments on this browser.','التقييمات المحفوظة في هذا المتصفح.')}</p></div><div class="actions"><button id="export">${icon('download')} Excel</button><button class="primary" id="new">${icon('plus')}${t('New assessment','تقييم جديد')}</button></div></div>
-  <div class="stats">${stats.map((n,i)=>`<div class="card"><small>${names[i]}</small><strong>${n}</strong></div>`).join('')}</div>
+  $('main').innerHTML=`<div class="row top"><div><h1>${t('Change register','سجل التغييرات')}</h1><p>${t('Saved assessments on this browser.','التقييمات المحفوظة في هذا المتصفح.')}</p></div><div class="actions"><button id="importBtn">${t("Import Excel","استيراد Excel")}</button><button id="cabList">${t("CAB report","تقرير CAB")}</button><button id="export">${icon('download')} Excel</button><button class="primary" id="new">${icon('plus')}${t('New assessment','تقييم جديد')}</button></div></div>
+  <section id="importArea" hidden></section><div class="stats">${stats.map((n,i)=>`<div class="card"><small>${names[i]}</small><strong>${n}</strong></div>`).join('')}</div>
   <section class="card"><div id="filters"><input id="query" type="search" aria-label="${t('Search','بحث')}" placeholder="${t('Search title, service or owner','ابحث بالعنوان أو الخدمة أو المسؤول')}"><select id="filter" aria-label="${t('Risk','المخاطر')}"><option value="">${t('All risk levels','كل مستويات المخاطر')}</option>${bands().map((v,i)=>`<option value="${i}">${v}</option>`).join('')}</select></div><div class="scroll" id="rows"></div></section>`;
   function filter(){
     const q=$('query').value.toLowerCase().trim(),b=$('filter').value;
     const view=records.filter(r=>[r.title,r.service,r.owner].join(' ').toLowerCase().includes(q)&&(b===''||assess(r).band===+b));
+    $('cabList').disabled=!view.length;
+    $('cabList').onclick=()=>cab(view);
     $('export').disabled=!view.length;
     $('export').onclick=()=>download(view);
-    $('rows').innerHTML=view.length?`<table><thead><tr>${[l.title,l.owner,t('Risk','المخاطر'),t('Type','النوع'),t('Actions','الإجراءات')].map(v=>'<th>'+v+'</th>').join('')}</tr></thead><tbody>${view.map((r,i)=>{
+    $('rows').innerHTML=view.length?`<table><thead><tr>${[l.title,l.owner,t('Initial','الأولي'),t('Residual','المتبقي'),t('Type','النوع'),t('Actions','الإجراءات')].map(v=>'<th>'+v+'</th>').join('')}</tr></thead><tbody>${view.map((r,i)=>{
       const a=assess(r);
       return `<tr><td><bdi>${safe(r.title)}</bdi><small>${safe(r.service)} · ${new Date(r.updated).toLocaleDateString(ar?'ar-SA-u-ca-gregory':'en-GB')}</small></td>
-      <td>${safe(r.owner||'—')}</td><td><span class="badge b${a.band}">${a.score} · ${bands()[a.band]}</span></td><td>${types()[a.type]}</td>
+      <td>${safe(r.owner||'—')}</td><td><span class="badge b${a.band}">${a.score} · ${bands()[a.band]}</span></td><td>${riskChip(a.residual)}</td><td>${types()[a.type]}</td>
       <td><button class="minor" data-open="${i}">${t('Open','فتح')}</button><button class="minor remove" data-delete="${i}">${t('Delete','حذف')}</button></td></tr>`;
     }).join('')}</tbody></table>`:`<div class="empty"><h2>${records.length?t('No matches','لا توجد نتائج'):t('No saved changes yet','لم تحفظ أي تغيير بعد')}</h2><p>${records.length?t('Try another filter.','جرّب تصفية أخرى.'):t('Save your first assessment to see it here.','احفظ تقييمك الأول ليظهر هنا.')}</p></div>`;
     document.querySelectorAll('[data-open]').forEach(el=>el.onclick=()=>replace(view[+el.dataset.open]));
@@ -181,6 +188,7 @@ function register(){
       }
     });
   }
+  $('importBtn').onclick=openImport;
   $('new').onclick=()=>replace(blank());$('query').oninput=filter;$('filter').onchange=filter;filter();
 }
 function report(c){
@@ -195,20 +203,21 @@ function report(c){
     [t('Open checks','نقاط معلّقة'),a.gaps.map(g=>gaps()[g]).join(' • ')||'—'],
     [t('Example based','مبني على مثال'),yes(c.example)],
     [t('Last saved (UTC)','آخر حفظ (UTC)'),c.updated||'—'],
-    [t('Status','الحالة'),t('Advisory only','استرشادي فقط')]
+    [t('Status','الحالة'),t('Advisory only','استرشادي فقط')],...extraReport(c)
   ];
 }
 function printReport(){
-  $('paper').innerHTML='<h2>ChangeGuard · v1.0.0</h2><h1>'+t('Change assessment','تقييم التغيير')+'</h1>'+
+  $('paper').innerHTML='<h2>ChangeGuard · v2.0.0</h2><h1>'+t('Change assessment','تقييم التغيير')+'</h1>'+
     report(change).map(([k,v])=>'<div><b>'+k+'</b><bdi>'+safe(v||'—')+'</bdi></div>').join('')+
     '<small>'+new Date().toISOString()+'</small>';
   window.print();
 }
-function download(items){
+function download(items,name='ChangeGuard.xlsx'){
   const rows=[report(items[0]).map(([k])=>k),...items.map(c=>report(c).map(([,v])=>v))];
-  const link=document.createElement('a');link.download='ChangeGuard.xlsx';link.href=URL.createObjectURL(workbook(rows));
+  const link=document.createElement('a');link.download=name;link.href=URL.createObjectURL(workbook(rows));
   link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000);
 }
+$('dash').onclick=()=>{page='dash';render()};
 $('edit').onclick=()=>{page='edit';render()};
 $('list').onclick=()=>{page='list';render()};
 $('lang').onclick=()=>{ar=!ar;try{localStorage.setItem('cg.lang',ar?'ar':'en')}catch{}render()};

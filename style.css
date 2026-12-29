@@ -88,3 +88,46 @@ th{color:var(--muted)}
 @media(max-width:900px){.grid{grid-template-columns:1fr}.matrixBox{max-width:580px;margin:auto}.top{margin-top:20px}.bar{gap:18px}nav{gap:12px}}
 @media(max-width:630px){.bar{height:auto;flex-wrap:wrap;padding-top:14px;gap:5px}nav{order:3;width:100%;height:50px;gap:22px}.fields{grid-template-columns:1fr}.card:not(.risk),.matrixBox{padding:16px}.stats{grid-template-columns:1fr 1fr}h1{font-size:25px}.actions{gap:7px}button{padding:9px 11px;font-size:13px}.legend{font-size:11px;gap:5px}.cell{min-height:39px}.row{flex-wrap:wrap}.matrixBox .row{gap:2px}#filters{flex-direction:column}.summary{padding:16px}}
 @media print{body{background:white;font-size:11pt}body>*:not(#paper){display:none!important}#paper{display:block}#paper div{padding:9px 0;border-bottom:1px solid #ddd;white-space:pre-wrap;overflow-wrap:anywhere;break-inside:avoid}#paper b{display:inline-block;min-width:185px;margin-inline-end:10px}#paper h1{margin:12px 0}#paper small{display:block;margin-top:18px}}
+
+/* Version 2: review tools */
+.dashFilters,.charts,.barline,.breakdown,.welcome{display:grid;align-items:center;gap:18px}
+.dashFilters{grid-template-columns:1fr 1fr 1fr auto;margin-bottom:20px;gap:12px}
+.dashFilters select{min-width:0;margin:0}
+.charts{grid-template-columns:1fr 1fr;margin:0 0 18px;align-items:stretch}
+.kpis .card{padding:18px 22px}
+.kpis strong{font-size:34px;line-height:1.4}
+.kpis .card:first-child,.welcome{background:#113e3b;color:white}
+.kpis .card:first-child small,.welcome p{color:#cef3e6}
+.kpis .card:nth-child(3) strong{color:#ab422b}
+.breakdown{grid-template-columns:1fr 1fr;margin-top:18px}
+.donut{border-radius:50%;width:154px;max-width:100%;aspect-ratio:1;margin:auto;display:grid;place-items:center}
+.donut div{width:73%;aspect-ratio:1;background:white;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:50%}
+.donut strong{font-size:28px;line-height:1.1}
+.keys div{display:flex;align-items:center;gap:9px;padding:6px 0;font-size:14px}
+.keys i{height:10px;width:10px;border-radius:3px}
+.keys b{margin-inline-start:auto}
+.barline{grid-template-columns:38% 1fr 24px;margin-top:17px;font-size:14px;gap:12px}
+.barline div,.barline i{display:block;background:#eef3f2;border-radius:8px;height:10px}
+.barline i{background:#168571}
+.item{text-align:start;white-space:normal;overflow-wrap:anywhere;padding:0}
+.welcome{grid-template-columns:1fr 240px;padding:48px;border-radius:20px;overflow:hidden}
+.welcome h2{font-size:29px}
+.welcome p{margin:12px 0 24px}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;transform:rotate(-12deg);direction:ltr}
+.tiles i{aspect-ratio:1;border-radius:7px}
+.guided{margin-top:18px;background:#eff8f5;padding:12px 16px;border-radius:10px}
+.guided summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:14px}
+.guided .row,.guided p,.hint,.importBox p,.importBox .actions{margin:12px 0;font-size:14px}
+.guided select{min-width:0;font-size:14px}
+.importBox{margin-bottom:20px}
+#importArea input[type=file]{margin:0;width:auto;max-width:100%}
+#previewRows button{margin:12px}
+@media(max-width:970px){.bar{gap:14px}nav{gap:10px}.charts{grid-template-columns:1fr}.welcome{grid-template-columns:1fr 140px;padding:30px}.dashFilters{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.bar{height:auto;flex-wrap:wrap;padding-top:14px;gap:4px}nav{order:3;height:50px;width:100%;justify-content:space-between}nav button{font-size:13px;padding-inline:0;gap:4px}.welcome{grid-template-columns:1fr;padding:24px}.tiles{display:none}.kpis .card{padding:14px}.kpis h3{font-size:13px}.keys div,.barline{font-size:12px}.dashFilters select{font-size:13px;padding:9px}.dashFilters{gap:8px}.guided .fields{grid-template-columns:1fr}}
+@media print{
+  #paper .agenda{padding:13px 0;border-bottom:1px solid #8daaa2;break-inside:avoid;overflow-wrap:anywhere}
+  #paper .agenda p{margin:3px 0;white-space:pre-wrap;color:#203c37}
+  #paper .agenda small{display:inline}
+  #paper .badge{padding:1px 5px;border:1px solid #c9d6d1;color:black}
+}
+
