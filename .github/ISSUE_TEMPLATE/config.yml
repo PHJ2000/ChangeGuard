@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: "Discuss a workflow · ناقش طريقة العمل"
+    url: https://github.com/ageeeely-moon/ChangeGuard/discussions
+    about: "Ask questions or share a fictional review scenario."
+  - name: "Security concerns · ملاحظات أمنية"
+    url: https://github.com/ageeeely-moon/ChangeGuard/blob/main/SECURITY.md
+    about: "Read the private reporting instructions before posting."

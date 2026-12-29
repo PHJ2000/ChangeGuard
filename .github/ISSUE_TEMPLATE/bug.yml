@@ -1,0 +1,41 @@
+name: "Report a bug · الإبلاغ عن خلل"
+description: "Reproduce a functional issue with fictional data only. استخدم بيانات افتراضية فقط."
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "For security concerns use [SECURITY.md](https://github.com/ageeeely-moon/ChangeGuard/blob/main/SECURITY.md). Do not post private records or credentials."
+  - type: dropdown
+    id: area
+    attributes:
+      label: "Affected area · القسم"
+      options: ["Dashboard", "Assessment", "Register", "Excel", "CAB / Print", "Local API", "Other"]
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: "Version, browser and language · الإصدار والمتصفح واللغة"
+      placeholder: "v2.0.0, Chrome, Arabic"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Steps to reproduce · خطوات تكرار الخلل"
+      description: "Use the built-in demo if possible."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Expected result · النتيجة المتوقعة"
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: "Observed result · النتيجة الفعلية"
+    validations:
+      required: true

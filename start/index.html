@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Review a fictional change portfolio, compare initial and residual IT risk, and prepare a CAB agenda in English or Arabic.">
+<meta property="og:image" content="https://ageeeely-moon.github.io/ChangeGuard/assets/dashboard-en.jpg">
+<meta property="og:title" content="ChangeGuard · Open-source IT change reviews">
+<link rel="icon" href="../assets/changeguard.png">
+<title>ChangeGuard · IT change reviews</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#0a3837;--pine:#08564d;--cream:#f8f8f1;--mint:#95f2c6}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.56 "Segoe UI",Arial,sans-serif}
+.wrap{width:min(91%,1200px);margin:auto}
+a{color:inherit;font-weight:650;text-underline-offset:5px}
+a:hover{opacity:.78}
+nav,.brand,.links,.row,footer{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+nav,footer{justify-content:space-between;padding:21px 0}
+.brand{gap:8px;font-size:24px;font-weight:750;letter-spacing:-1px;text-decoration:none}
+.links{font-size:15px}
+button,a.btn{font:inherit;font-weight:650;padding:12px 20px;background:var(--ink);color:white;border-radius:10px;border:0;text-decoration:none;cursor:pointer;display:inline-block}
+button{color:var(--ink);background:transparent;border:1px solid #a6bbb3;padding:6px 15px}
+:focus-visible{outline:3px solid #ef8d36;outline-offset:4px}
+.hero,.explore,.watch{display:grid;gap:5%;grid-template-columns: .96fr 1.04fr;align-items:center;padding:68px 0 90px}
+h1,h2,h3,p{margin:0}h1,h2{font-weight:720;letter-spacing:-.05em;line-height:1.07}
+h1{font-size:clamp(46px,5.3vw,76px);margin:24px 0}
+h2{font-size:clamp(33px,3.6vw,55px);margin:16px 0}
+html[dir=rtl] h1,html[dir=rtl] h2{letter-spacing:0;line-height:1.35}
+p{color:#3c605b;margin:16px 0 25px;max-width:55ch}
+.tag{font-size:13px;font-weight:700;letter-spacing:.09em;color:var(--pine);text-transform:uppercase}
+[dir=rtl] .tag{letter-spacing:normal}
+.shot{background:var(--ink);padding:36px 20px 0;border-radius:27px;overflow:hidden;position:relative;box-shadow:0 20px 60px #063b3620}
+.shot:before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(ellipse at 80% 70%,transparent 0 17px,#90ffd324 17px 18px)}
+.shot img{display:block;width:100%;position:relative;border-radius:13px 13px 0 0;box-shadow:0 12px 35px #082e2c40}
+.frame{height:clamp(360px,38vw,490px);overflow:hidden;position:relative}
+small{display:block;color:#47645c;font-size:14px;margin-top:17px}
+.stripe{background:var(--ink);color:white}
+.stripe p{color:#daf1e9}
+.stripe .tag,.stripe a{color:var(--mint)}
+.explore,.watch{padding:72px 0}
+.panel{background:var(--cream);border-radius:20px;padding:27px;color:var(--ink);min-width:0}
+.slider{display:grid;grid-template-columns:1fr auto;gap:8px 20px;margin:16px 0;font-weight:650}
+input{grid-column:1/-1;accent-color:var(--pine);width:100%;cursor:pointer}
+.score{display:flex;align-items:center;gap:15px;justify-content:space-between;padding:18px;border-radius:12px;background:#fddeb8;font-size:21px}
+.score strong{font-size:36px;line-height:1.15;white-space:nowrap}
+.watch{grid-template-columns:1.25fr .75fr}
+video{width:100%;border-radius:18px;background:var(--ink);aspect-ratio:16/9;display:block}
+.community{background:#d9f5e6;border-radius:24px;padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+.community a{display:flex;justify-content:space-between;padding:15px 0;border-bottom:1px solid #aad9bf;text-decoration:none}
+.community a:after{content:"↗"}
+footer{font-size:14px;margin-top:25px}
+@media(max-width:850px){.hero,.explore,.watch,.community{grid-template-columns:minmax(0,1fr);gap:27px;padding:40px 0}.frame{height:auto;max-height:490px}.community{padding:22px}.links{gap:13px}.row{gap:15px;font-size:15px}nav{gap:8px}.shot{padding:16px 10px 0}.panel{padding:19px}}
+@media(max-width:520px){.brand{font-size:21px}.links a{display:none}.score{font-size:17px}.score strong{font-size:29px}h1{font-size:42px}}
+</style>
+</head>
+<body>
+<header class="wrap"><nav>
+<a href="../" class="brand" dir="ltr"><img src="../assets/changeguard.png" width="42" height="42" alt="">ChangeGuard</a>
+<div class="links"><a href="#model" data-ar="طريقة التقييم">Scoring</a><a href="#community" data-ar="المجتمع">Community</a><a href="https://github.com/ageeeely-moon/ChangeGuard">GitHub</a><button id="lang">العربية</button></div>
+</nav></header>
+<main>
+<section class="wrap hero"><div>
+<div class="tag" data-ar="مفتوح المصدر · العربية والإنجليزية">Open source · English &amp; Arabic</div>
+<h1 data-ar="أي تغيير يحتاج إلى مراجعتك أولًا؟">Which IT change needs attention first?</h1>
+<p data-ar="جرّب مراجعة ثمانية تغييرات افتراضية. قارن المخاطر قبل تطبيق الضوابط وبعدها، وحدد ما يحتاج إلى متابعة، ثم اطبع جدول أعمال لجنة التغيير.">Review eight fictional changes. Compare risk before and after controls, spot missing checks, and print a change advisory board agenda.</p>
+<div class="row"><a href="../#demo" class="btn" data-ar="جرّب اللوحة">Explore the demo</a><a href="#watch" data-ar="شاهد الشرح في دقيقة">Watch in 60 seconds</a></div>
+<small data-ar="دون تسجيل. استخدم بيانات افتراضية فقط. تبقى السجلات محليًا دون تشفير.">No account required. Use fictional data only. Records stay in local browser storage without encryption.</small>
+</div>
+<div class="shot"><div class="frame"><img src="../assets/dashboard-en.jpg" id="shot" alt="Demo risk dashboard with eight changes"></div></div></section>
+<section id="model" class="stripe"><div class="wrap explore"><div>
+<div class="tag" data-ar="جرّب حساب الدرجة">Try the scoring rule</div>
+<h2 data-ar="اختبار التراجع لا يحدد درجة المخاطر وحده.">What changes after a rollback test?</h2>
+<p data-ar="إذا حدّ التنفيذ التجريبي من أثر الفشل، خفّض الأثر من ٤ إلى ٢ وأبقِ الاحتمالية عند ٣. تنخفض الدرجة من ١٢ إلى ٦. في التطبيق وثّق سبب التقدير الجديد.">If a pilot limits disruption, move impact from 4 to 2 and keep likelihood at 3. The score falls from 12 to 6. In the app, document what supports that change.</p>
+<a data-ar="اقرأ المقال التقني" href="https://github.com/ageeeely-moon/ChangeGuard/blob/main/SCORING.md">Read the scoring walkthrough</a></div>
+<div class="panel">
+<label class="slider"><span data-ar="الأثر">Impact</span><output id="iVal">4</output><input id="impact" type="range" min="1" max="5" value="4"></label>
+<label class="slider"><span data-ar="الاحتمالية">Likelihood</span><output id="lVal">3</output><input id="likelihood" type="range" min="1" max="5" value="3"></label>
+<div class="score" id="score" aria-live="polite"><strong dir="ltr" id="num"></strong><b id="band"></b></div>
+<small data-ar="مثال توضيحي فقط. النتيجة ليست نسبة مئوية ولا موافقة تنفيذ.">Illustrative policy. The score is neither a probability nor authorization to proceed.</small>
+</div></div></section>
+<section class="wrap watch" id="watch">
+<video controls preload="none" playsinline aria-label="ChangeGuard 60 second bilingual walkthrough" src="demo.mp4"></video>
+<div><div class="tag" data-ar="شرح مرئي · دقيقة واحدة">Product walkthrough · 01 min</div>
+<h2 data-ar="من قائمة التغييرات إلى اجتماع اللجنة">From the queue to the meeting</h2>
+<p data-ar="اختر التغييرات الطارئة. قارن الدرجات وراجع الضوابط الناقصة، ثم اختر تقرير اللجنة. يتبع التقرير التصفية التي تختارها.">Filter for emergency changes. Compare ratings, review open checks and choose CAB report. The agenda follows your selection.</p>
+<a href="https://github.com/ageeeely-moon/ChangeGuard/blob/main/GUIDE.md" data-ar="دليل الاستخدام">Open the user guide</a></div></section>
+<section class="wrap community" id="community"><div><div class="tag" data-ar="شارك في تطوير المشروع">Contribute</div>
+<h2 data-ar="ما الدليل الذي تحتاجه قبل اتخاذ القرار؟">What evidence would you ask for?</h2>
+<p data-ar="في مثال استعادة خدمة الدفع انخفضت الدرجة إلى ١٢، وبقيت نقطتان معلّقتان. شارك رأيك بمثال افتراضي بالعربية أو الإنجليزية.">In the checkout recovery example, risk falls to 12 and two checks remain open. Share a fictional case in English or Arabic.</p></div>
+<div>
+<a href="https://github.com/ageeeely-moon/ChangeGuard/discussions/17" data-ar="انضم للنقاش">Join the discussion</a>
+<a href="https://github.com/ageeeely-moon/ChangeGuard/labels/good%20first%20issue" data-ar="اختر أول مهمة">Browse starter issues</a>
+<a href="https://github.com/ageeeely-moon/ChangeGuard/blob/main/ROADMAP.md" data-ar="خارطة الطريق">See the roadmap</a>
+<a href="https://github.com/ageeeely-moon/ChangeGuard/issues/new/choose" data-ar="أبلغ عن خلل أو اقترح ميزة">Report a bug or suggest a feature</a>
+</div></section>
+</main><footer class="wrap"><span dir="ltr">© 2026 ChangeGuard Project</span><a href="https://github.com/ageeeely-moon/ChangeGuard/blob/main/LICENSE">MIT License</a></footer>
+<script src="../risk.js?v=2.0.0"></script>
+<script>
+const el=id=>document.getElementById(id);
+const texts=Array.from(document.querySelectorAll('[data-ar]'),e=>[e,e.textContent]);
+let arabic=false;
+function showScore(){
+ const i=Number(el('impact').value),l=Number(el('likelihood').value),r=rating(i,l);
+ el('iVal').textContent=i;el('lVal').textContent=l;
+ el('num').textContent=i+' × '+l+' = '+r.score;
+ el('band').textContent=(arabic?['منخفض','متوسط','مرتفع','حرج']:['Low','Moderate','High','Critical'])[r.band];
+ el('score').style.background=['#c7efdc','#ffefad','#fddeb8','#ffced0'][r.band];
+}
+function setLanguage(ar){
+ arabic=ar;document.documentElement.dir=ar?'rtl':'ltr';document.documentElement.lang=ar?'ar':'en';
+ for(const [e,en] of texts)e.textContent=ar?e.dataset.ar:en;
+ el('lang').textContent=ar?'English':'العربية';
+ el('shot').src='../assets/dashboard-'+(ar?'ar':'en')+'.jpg';
+ el('shot').alt=ar?'لوحة تجريبية تعرض ثمانية تغييرات':'Demo risk dashboard with eight changes';
+ showScore();
+}
+el('impact').oninput=el('likelihood').oninput=showScore;
+el('lang').onclick=()=>{setLanguage(!arabic);history.replaceState(null,'','?lang='+(arabic?'ar':'en')+location.hash)};
+const lang=new URLSearchParams(location.search).get('lang');
+setLanguage(lang?lang==='ar':navigator.language.startsWith('ar'));
+</script>
+</body></html>

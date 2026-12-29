@@ -1,0 +1,32 @@
+name: "Suggest a feature · اقتراح ميزة"
+description: "Describe a change review that could work better. صف حالة استخدام افتراضية."
+title: "[Idea] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: "Use fictional examples only. لا ترفق تذاكر أو مستندات حقيقية."
+  - type: textarea
+    id: need
+    attributes:
+      label: "Who needs this and why? · من يحتاجها ولماذا؟"
+      placeholder: "A CAB reviewer needs to..."
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: "Proposed behavior · السلوك المقترح"
+    validations:
+      required: true
+  - type: textarea
+    id: verify
+    attributes:
+      label: "How should we test this? · كيف نتحقق من النتيجة؟"
+      description: "Include a fictional example and the expected result."
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: "Current workaround · الحل الحالي إن وجد"

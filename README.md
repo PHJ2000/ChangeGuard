@@ -8,6 +8,8 @@
 
 [![ChangeGuard checks](https://github.com/ageeeely-moon/ChangeGuard/actions/workflows/checks.yml/badge.svg)](https://github.com/ageeeely-moon/ChangeGuard/actions/workflows/checks.yml)
 
+[60-second tour · جولة في دقيقة](https://ageeeely-moon.github.io/ChangeGuard/start/) · [Scoring walkthrough · آلية التقييم](SCORING.md) · [Roadmap · خارطة الطريق](ROADMAP.md) · [Discussion · النقاش](https://github.com/ageeeely-moon/ChangeGuard/discussions/17)
+
 [User guide · دليل الاستخدام](GUIDE.md) · [Local API](API.md)
 
 Review changes as a portfolio or one at a time. Compare initial and residual risk, identify missing controls and print an agenda for the change advisory board. ChangeGuard runs in your browser without an account or a build step. Use fictional data only.
