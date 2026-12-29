@@ -37,8 +37,8 @@ with tempfile.TemporaryDirectory() as temp:
             results = [subprocess.run([
                 chrome, "--headless", "--window-size="+size, "--disable-gpu", "--no-first-run",
                 "--disable-background-networking", "--disable-extensions",
-                "--user-data-dir=" + str(Path(temp) / "profile"), "--dump-dom",
-                "--virtual-time-budget=4000", f"http://127.0.0.1:{server.server_port}/"
+                "--user-data-dir=" + str(Path(temp) / ("profile-" + size)), "--dump-dom",
+                "--virtual-time-budget=12000", f"http://127.0.0.1:{server.server_port}/"
             ], capture_output=True, text=True, timeout=45) for size in ("1360,960","390,860")]
         finally:
             server.shutdown()

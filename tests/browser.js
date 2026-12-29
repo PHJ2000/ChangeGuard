@@ -1,6 +1,6 @@
 // Appended to a temporary test copy by browser.py. Never included in index.html.
 window.addEventListener('load', async () => {
-  const check = (value, message) => { if (!value) throw Error(message); };
+  const check = (value, message) => { document.documentElement.dataset.step = message; if (!value) throw Error(message); };
   try {
     const fits=()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1;
     check(fits(),'Dashboard overflow');
